@@ -9,3 +9,5 @@ __pycache__/
 
 # Vendored Atik SDK binaries (see README)
 /vendor/
+
+temp/

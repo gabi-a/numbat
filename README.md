@@ -33,3 +33,33 @@ To access the cameras over USB without root, install the udev rules once:
 ```sh
 sudo cp vendor/atik/atik.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
 ```
+
+## LibreVNA
+
+`numbat.librevna` drives a LibreVNA through the LibreVNA-GUI's SCPI server,
+starting the GUI headless (with the Qt 6 libraries from the PyQt6 wheel) when
+it is not already running. Put the Ubuntu build of the GUI from the
+[LibreVNA releases](https://github.com/jankae/LibreVNA/releases) in
+`vendor/librevna/`:
+
+```sh
+mkdir -p vendor/librevna && cd vendor/librevna
+curl -LO https://github.com/jankae/LibreVNA/releases/download/v1.6.5/LibreVNA-GUI-Ubuntu-v1.6.5.zip
+unzip LibreVNA-GUI-Ubuntu-v1.6.5.zip
+```
+
+To access the LibreVNA over USB without root, install a udev rule once, then
+replug it:
+
+```sh
+echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="4121", MODE="0666"' | sudo tee /etc/udev/rules.d/99-librevna.rules
+sudo udevadm control --reload && sudo udevadm trigger
+```
+
+The LibreCAL electronic calibration kit (`numbat.librecal`, over its USB serial
+port) needs its own rule:
+
+```sh
+echo 'SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="4122", MODE:="0666"' | sudo tee /etc/udev/rules.d/52-LibreCAL.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
