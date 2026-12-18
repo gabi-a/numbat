@@ -10,6 +10,7 @@ dependencies = [
     "atik-python-sdk",
     "matplotlib>=3.8",
     "pyqt6>=6.11.0",
+    "korad-kwr",
 ]
 
 [build-system]
@@ -22,4 +23,5 @@ where = ["src"]
 [tool.uv.sources]
 syncboard = { path = "drivers/sync_board", editable = true }
 SynthNVProDriver = { path = "drivers/SynthNVProDriver", editable = true }
+korad-kwr = { path = "drivers/korad_kwr", editable = true }
 atik-python-sdk = { path = "vendor/atik/Atik_Python_SDK-1.5.1-py3-none-any.whl" }

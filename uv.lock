@@ -394,6 +394,20 @@ wheels = [
 ]
 
 [[package]]
+name = "korad-kwr"
+version = "0.1.0"
+source = { editable = "drivers/korad_kwr" }
+dependencies = [
+    { name = "pyserial" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pyserial", specifier = ">=3.5" }]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=8" }]
+
+[[package]]
 name = "matplotlib"
 version = "3.11.2"
 source = { registry = "https://pypi.org/simple" }
@@ -472,6 +486,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "atik-python-sdk" },
+    { name = "korad-kwr" },
     { name = "matplotlib" },
     { name = "pyqt6" },
     { name = "syncboard" },
@@ -481,6 +496,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "atik-python-sdk", path = "vendor/atik/Atik_Python_SDK-1.5.1-py3-none-any.whl" },
+    { name = "korad-kwr", editable = "drivers/korad_kwr" },
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "pyqt6", specifier = ">=6.11.0" },
     { name = "syncboard", editable = "drivers/sync_board" },

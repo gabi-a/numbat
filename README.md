@@ -11,6 +11,7 @@ them into `drivers/`:
 ```sh
 git clone https://github.com/kmpape/sync_board.git drivers/sync_board
 git clone https://github.com/gabi-a/SynthNVProDriver.git drivers/SynthNVProDriver
+# drivers/korad_kwr (Korad KWR102 magnet supply) has no remote yet
 uv sync
 ```
 
@@ -63,3 +64,15 @@ port) needs its own rule:
 echo 'SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="4122", MODE:="0666"' | sudo tee /etc/udev/rules.d/52-LibreCAL.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
+
+The Korad KWR102 magnet supply (`korad_kwr`, in `drivers/korad_kwr`, USB serial)
+needs one too:
+
+```sh
+echo 'SUBSYSTEM=="tty", ATTRS{idVendor}=="0416", ATTRS{idProduct}=="5011", MODE="0666"' | sudo tee /etc/udev/rules.d/99-korad.rules
+sudo udevadm control --reload && sudo udevadm trigger
+```
+
+`KoradKWR.connect()` turns the output off when the program ends, including on
+a crash: a watchdog process turns it off if Python dies without running its
+exit handlers (SIGKILL, a segfault). See `drivers/korad_kwr/README.md`.
