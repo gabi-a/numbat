@@ -6,7 +6,7 @@ Always keep git current after making changes, in every repo touched, not just th
 
 - `/home/gabi/NuMBAT` (origin: gabi-a/numbat)
 - `drivers/SynthNVProDriver` (origin: gabi-a/SynthNVProDriver)
-- `drivers/sync_board` (origin: kmpape/sync_board, shared with a colleague; pull before working)
+- `drivers/sync_board` (origin: kmpape/sync_board, shared with a colleague; our work goes on branch `numbat`; pull before working)
 - `drivers/korad_kwr` (local only, no remote yet: commit, nothing to push)
 
 Rules:
